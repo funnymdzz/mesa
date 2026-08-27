@@ -62,8 +62,13 @@ meson setup build \
 -Dplatforms=x11 \
 -Dvulkan-drivers=panfrost \
 -Dgallium-drivers=panfrost \
--Dglx=dri \
+-Dglx=disabled \
 --prefix $output \
--Dpanfrost-kmds=kbase
+-Dpanfrost-kmds=kbase,panthor \
+-Dllvm=enabled \
+-Degl=enabled \
+-Degl-native-platform=x11
 
 ninja -C build install
+
+zip -r panfrost-exagear.zip builds/
